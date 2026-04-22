@@ -1,0 +1,782 @@
+/* variabili colori tema chiaro */
+:root {
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --testo: #111827;
+  --testo-sec: #6b7280;
+  --bordo: #e5e7eb;
+  --primario: #1a56db;
+  --hover: #f3f4f6;
+  --ombra: 0 1px 3px rgba(0,0,0,0.1);
+  --ombra-card: 0 4px 6px rgba(0,0,0,0.07);
+  --input-bg: #ffffff;
+  --tab-bg: #f9fafb;
+  --verde: #059669;
+  --arancione: #d97706;
+  --rosso: #dc2626;
+  --blu: #2563eb;
+  --modal-overlay: rgba(0,0,0,0.5);
+}
+
+/* tema scuro */
+[data-tema="scuro"] {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --testo: #f1f5f9;
+  --testo-sec: #94a3b8;
+  --bordo: #334155;
+  --hover: #263248;
+  --input-bg: #1e293b;
+  --tab-bg: #263248;
+  --ombra: 0 1px 3px rgba(0,0,0,0.3);
+  --ombra-card: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--testo);
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--bordo);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--ombra);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--testo);
+}
+
+.logo img {
+  border-radius: 8px;
+}
+
+.header-destra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.badge-treni {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--testo-sec);
+}
+
+.pallino-verde {
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: pulsa 2s infinite;
+}
+
+@keyframes pulsa {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+#num-treni {
+  font-weight: 700;
+  color: var(--testo);
+}
+
+.btn-lingua, .btn-tema {
+  background: var(--hover);
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--testo);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-lingua:hover, .btn-tema:hover {
+  background: var(--primario);
+  color: white;
+  border-color: var(--primario);
+}
+
+.btn-lingua.attivo {
+  background: var(--primario);
+  color: white;
+  border-color: var(--primario);
+}
+
+/* RICERCA */
+.ricerca-wrapper {
+  max-width: 1200px;
+  margin: 24px auto 0;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.input-stazione-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--card);
+  border: 2px solid var(--bordo);
+  border-radius: 12px;
+  padding: 14px 16px;
+  gap: 10px;
+  transition: border-color 0.2s;
+  box-shadow: var(--ombra);
+}
+
+.input-stazione-wrapper:focus-within {
+  border-color: var(--primario);
+}
+
+.icona-input {
+  font-size: 1.1rem;
+  opacity: 0.6;
+}
+
+.input-stazione-wrapper input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 500;
+  background: transparent;
+  color: var(--testo);
+}
+
+.input-stazione-wrapper input::placeholder {
+  color: var(--testo-sec);
+  font-weight: 400;
+}
+
+/* AUTOCOMPLETE */
+.autocomplete-lista {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--card);
+  border: 1px solid var(--bordo);
+  border-radius: 10px;
+  margin-top: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  z-index: 200;
+  overflow: hidden;
+}
+
+.autocomplete-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--bordo);
+  transition: background 0.15s;
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.autocomplete-item:hover {
+  background: var(--hover);
+}
+
+/* RECENTI */
+.recenti-wrapper {
+  max-width: 1200px;
+  margin: 12px auto 0;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.recenti-label {
+  font-size: 0.8rem;
+  color: var(--testo-sec);
+  white-space: nowrap;
+}
+
+.chip-recente {
+  background: var(--card);
+  border: 1px solid var(--bordo);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--testo);
+  font-weight: 500;
+}
+
+.chip-recente:hover {
+  background: var(--primario);
+  color: white;
+  border-color: var(--primario);
+}
+
+/* CONTENUTO PRINCIPALE */
+.contenuto {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* SEZIONE TRENI */
+.sezione-treni {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--ombra-card);
+  overflow: hidden;
+}
+
+.tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--tab-bg);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--testo-sec);
+  transition: all 0.2s;
+}
+
+.tab.attivo {
+  background: var(--card);
+  color: var(--primario);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  font-weight: 600;
+}
+
+.btn-mappa {
+  background: var(--hover);
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--testo);
+  transition: all 0.2s;
+}
+
+.btn-mappa:hover {
+  background: var(--primario);
+  color: white;
+  border-color: var(--primario);
+}
+
+/* TABELLA */
+.tabella-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--testo-sec);
+  border-bottom: 1px solid var(--bordo);
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--bordo);
+  transition: background 0.15s;
+  cursor: pointer;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--hover);
+}
+
+tbody td {
+  padding: 14px 16px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* BADGE TRENO */
+.badge-treno {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.badge-categoria {
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cat-reg { background: #059669; }
+.cat-rv  { background: #047857; }
+.cat-fr  { background: #dc2626; }
+.cat-fa  { background: #b91c1c; }
+.cat-fb  { background: #7c3aed; }
+.cat-ec  { background: #2563eb; }
+.cat-ic  { background: #1d4ed8; }
+.cat-icn { background: #1e3a8a; }
+.cat-es  { background: #ea580c; }
+.cat-altro { background: #6b7280; }
+
+.num-treno {
+  color: var(--primario);
+  font-weight: 700;
+}
+
+/* STATUS BADGE */
+.stato-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.stato-puntuale {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.stato-ritardo {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.stato-cancellato {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+[data-tema="scuro"] .stato-puntuale  { background: #064e3b; color: #6ee7b7; }
+[data-tema="scuro"] .stato-ritardo   { background: #78350f; color: #fcd34d; }
+[data-tema="scuro"] .stato-cancellato{ background: #7f1d1d; color: #fca5a5; }
+
+/* LOADING / MESSAGGI */
+.loading, .nessun-dato {
+  text-align: center;
+  padding: 40px;
+  color: var(--testo-sec);
+  font-size: 0.95rem;
+}
+
+.loading::after {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--bordo);
+  border-top-color: var(--primario);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.hidden { display: none !important; }
+
+/* SIDEBAR */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--ombra-card);
+}
+
+.card h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--testo);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* STATISTICHE */
+.stats-griglia {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--bg);
+  border-radius: 10px;
+  border: 1px solid var(--bordo);
+}
+
+.stat-numero {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--testo-sec);
+}
+
+.verde   { color: var(--verde); }
+.arancione { color: var(--arancione); }
+.rosso   { color: var(--rosso); }
+.blu     { color: var(--blu); }
+
+/* METEO */
+.meteo-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.meteo-icona {
+  font-size: 2.5rem;
+}
+
+.meteo-temp {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.meteo-desc {
+  font-size: 0.85rem;
+  color: var(--testo-sec);
+  text-transform: capitalize;
+  margin-top: 2px;
+}
+
+.meteo-riga {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.meteo-chip {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  color: var(--testo-sec);
+}
+
+/* NEWS */
+.news-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--bordo);
+  cursor: pointer;
+}
+
+.news-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.news-titolo {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--testo);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-data {
+  font-size: 0.72rem;
+  color: var(--testo-sec);
+  margin-top: 4px;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-overlay);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-box {
+  background: var(--card);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.25s;
+}
+
+.modal-box-grande {
+  max-width: 800px;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.modal-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.chiudi-btn {
+  background: var(--hover);
+  border: none;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--testo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chiudi-btn:hover {
+  background: var(--rosso);
+  color: white;
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  height: calc(90vh - 80px);
+}
+
+#mappa-container {
+  border-right: 1px solid var(--bordo);
+}
+
+#mappa {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+}
+
+#fermate-container {
+  overflow-y: auto;
+  padding: 20px;
+}
+
+#fermate-container h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--testo-sec);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* FERMATE */
+.fermata-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bordo);
+  position: relative;
+}
+
+.fermata-item:last-child {
+  border-bottom: none;
+}
+
+.fermata-dot-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-top: 4px;
+}
+
+.fermata-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--bordo);
+  background: var(--card);
+  flex-shrink: 0;
+}
+
+.fermata-dot.passata { background: var(--verde); border-color: var(--verde); }
+.fermata-dot.corrente { background: var(--rosso); border-color: var(--rosso); box-shadow: 0 0 0 3px rgba(220,38,38,0.3); }
+.fermata-dot.futura { background: var(--card); border-color: var(--bordo); }
+
+.fermata-linea {
+  width: 2px;
+  flex: 1;
+  background: var(--bordo);
+  min-height: 20px;
+}
+
+.fermata-info {
+  flex: 1;
+}
+
+.fermata-nome {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--testo);
+}
+
+.fermata-nome.passata { color: var(--testo-sec); }
+.fermata-nome.corrente { color: var(--rosso); font-weight: 700; }
+
+.fermata-orari {
+  font-size: 0.78rem;
+  color: var(--testo-sec);
+  margin-top: 2px;
+  display: flex;
+  gap: 10px;
+}
+
+.fermata-ritardo {
+  color: var(--arancione);
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .ricerca-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .contenuto {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    order: -1;
+  }
+
+  .stats-griglia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modal-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 300px 1fr;
+  }
+
+  #mappa-container {
+    border-right: none;
+    border-bottom: 1px solid var(--bordo);
+  }
+}
+
+@media (max-width: 600px) {
+  header { padding: 10px 16px; }
+  .ricerca-wrapper { padding: 0 16px; }
+  .recenti-wrapper { padding: 0 16px; }
+  .contenuto { padding: 0 16px; }
+
+  .badge-treni span:last-child { display: none; }
+  thead th:nth-child(4) { display: none; }
+  tbody td:nth-child(4) { display: none; }
+}

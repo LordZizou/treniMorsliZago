@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it" data-tema="chiaro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BinarioLive</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+  <!-- barra in alto -->
+  <header>
+    <div class="logo">
+      <img src="https://api.dicebear.com/7.x/icons/svg?seed=train&backgroundColor=1a56db&iconColor=ffffff" alt="logo" width="36" height="36">
+      <span>BinarioLive</span>
+    </div>
+    <div class="header-destra">
+      <div class="badge-treni">
+        <span class="pallino-verde"></span>
+        <span id="num-treni">--</span>
+        <span id="testo-treni">Trains running</span>
+      </div>
+      <button class="btn-lingua" id="btn-lingua">IT</button>
+      <button class="btn-tema" id="btn-tema" title="cambia tema">🌙</button>
+    </div>
+  </header>
+
+  <!-- ricerca principale -->
+  <div class="ricerca-wrapper">
+    <div class="input-stazione-wrapper">
+      <span class="icona-input">🔍</span>
+      <input type="text" id="input-stazione" placeholder="Cerca stazione..." autocomplete="off">
+      <div id="lista-autocomplete" class="autocomplete-lista hidden"></div>
+    </div>
+    <div class="input-stazione-wrapper">
+      <span class="icona-input">🚆</span>
+      <input type="text" id="input-treno" placeholder="Cerca numero treno..." autocomplete="off">
+    </div>
+  </div>
+
+  <!-- stazioni recenti -->
+  <div class="recenti-wrapper">
+    <span id="label-recenti" class="recenti-label">Recenti:</span>
+    <div id="lista-recenti"></div>
+  </div>
+
+  <!-- contenuto -->
+  <div class="contenuto">
+
+    <!-- colonna sinistra: tabella treni -->
+    <div class="sezione-treni">
+      <div class="tabs-row">
+        <div class="tabs">
+          <button class="tab attivo" id="tab-partenze">Partenze</button>
+          <button class="tab" id="tab-arrivi">Arrivi</button>
+        </div>
+        <button class="btn-mappa" id="btn-apri-mappa">🗺️ Map</button>
+      </div>
+
+      <div id="loading" class="loading hidden">Caricamento...</div>
+      <div id="nessun-dato" class="nessun-dato hidden">Seleziona una stazione</div>
+
+      <div class="tabella-container">
+        <table id="tabella-treni">
+          <thead>
+            <tr>
+              <th id="th-treno">TRAIN</th>
+              <th id="th-dest">DESTINATION</th>
+              <th id="th-prev">SCHEDULED</th>
+              <th id="th-eff">ACTUAL</th>
+              <th id="th-bin">PLATFORM</th>
+              <th id="th-stato">STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-treni"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- colonna destra: sidebar -->
+    <div class="sidebar">
+
+      <!-- statistiche stazione -->
+      <div class="card statistiche">
+        <h3 id="titolo-stats">📊 Statistics</h3>
+        <div class="stats-griglia">
+          <div class="stat-item">
+            <span class="stat-numero blu" id="stat-totale">--</span>
+            <span class="stat-label" id="label-totale">TOTALE</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-numero verde" id="stat-puntuale">--</span>
+            <span class="stat-label" id="label-puntuale">ON TIME</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-numero arancione" id="stat-ritardo">--</span>
+            <span class="stat-label" id="label-ritardo">DELAYED</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-numero rosso" id="stat-cancellato">--</span>
+            <span class="stat-label" id="label-cancellato">CANCELLED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- meteo -->
+      <div class="card" id="meteo-card">
+        <h3 id="titolo-meteo">🌤️ Weather</h3>
+        <div id="meteo-contenuto">
+          <p id="meteo-placeholder">Seleziona una stazione</p>
+        </div>
+      </div>
+
+      <!-- news -->
+      <div class="card" id="news-card">
+        <h3 id="titolo-news">📰 News</h3>
+        <div id="news-lista"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- modal dettaglio treno / mappa -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-titolo">Dettaglio Treno</h2>
+        <button id="chiudi-modal" class="chiudi-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- mappa leaflet -->
+        <div id="mappa-container">
+          <div id="mappa"></div>
+        </div>
+        <!-- fermate -->
+        <div id="fermate-container">
+          <h3 id="titolo-fermate">Fermate</h3>
+          <div id="lista-fermate"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal mappa stazione -->
+  <div id="modal-mappa" class="modal hidden">
+    <div class="modal-box modal-box-grande">
+      <div class="modal-header">
+        <h2 id="mappa-stazione-titolo">Mappa</h2>
+        <button id="chiudi-modal-mappa" class="chiudi-btn">✕</button>
+      </div>
+      <div id="mappa-stazione" style="height: 500px;"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/traduzioni.js"></script>
+  <script src="js/meteo.js"></script>
+  <script src="js/news.js"></script>
+  <script src="js/mappa.js"></script>
+  <script src="js/treno-dettaglio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
